@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152d">
+<title>SIVA AI CARTOON STUDIO 2027</title>
+<style>
+:root{--bg:#10101d;--panel:#1c1b31;--panel2:#252440;--text:#f7f5ff;--muted:#b8b5d0;--pink:#ff6bb5;--cyan:#62e5e2;--gold:#ffd36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#30204b 0,#10101d 48%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 18px;text-align:center;background:linear-gradient(120deg,#24163e,#182d48);border-bottom:1px solid #ffffff20}
+.logo{font-size:12px;letter-spacing:3px;color:var(--cyan);font-weight:800}.hero{font-size:clamp(25px,6vw,38px);font-weight:900;margin:8px 0}.hero span{color:var(--pink)}header p{color:var(--muted);margin:0;font-size:14px}
+main{max-width:1000px;margin:auto;padding:16px;display:grid;gap:15px}.card{background:#1c1b31ed;border:1px solid #ffffff18;border-radius:18px;padding:16px;box-shadow:0 12px 32px #0003}
+h2{font-size:18px;margin:0 0 12px}.sub{font-size:13px;color:var(--muted);margin:-5px 0 13px}
+label{display:block;font-size:13px;color:#ddd9f2;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #ffffff25;background:#111124;color:white;border-radius:11px;padding:12px;font:inherit;outline:none}textarea{min-height:100px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--cyan)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer;background:linear-gradient(100deg,var(--pink),#a77bff);color:#1b1230}
+button.secondary{background:#34324f;color:white;border:1px solid #ffffff25}button.cyan{background:var(--cyan);color:#102525}button:disabled{opacity:.5;cursor:not-allowed}
+#photoPreview{max-width:100%;max-height:230px;display:none;border-radius:13px;margin-top:10px;object-fit:contain;background:#10101d}
+.scene-list{display:grid;gap:10px}.scene{background:#111124;border:1px solid #ffffff18;border-radius:13px;padding:12px}.scene strong{color:var(--gold)}.scene p{color:#e0def0;font-size:14px;margin:7px 0 0;line-height:1.5}
+.stage{min-height:220px;border-radius:16px;background:linear-gradient(135deg,#432b65,#164c61);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative;overflow:hidden}
+.stage:before,.stage:after{content:"";position:absolute;border-radius:50%;background:#ffffff12;width:190px;height:190px;top:-100px;right:-50px}.stage:after{width:130px;height:130px;top:auto;right:auto;bottom:-70px;left:-30px}
+.stageContent{position:relative;z-index:1}.stage .emoji{font-size:52px}.stage h3{font-size:23px;margin:8px 0}.stage p{max-width:520px;color:#f4edff;margin:0 auto;line-height:1.5}
+.status{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}.pill{display:inline-block;background:#ffffff16;padding:5px 9px;border-radius:99px;font-size:11px;color:var(--cyan);margin:3px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 16px 28px}
+@media(max-width:620px){.row{grid-template-columns:1fr}.card{padding:14px}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SIVA CREATION PRESENTS</div>
+  <div class="hero">SIVA AI <span>CARTOON</span> STUDIO 2027</div>
+  <p>Create a story • Build scenes • Preview • Narrate</p>
+  <div><span class="pill">TAMIL</span><span class="pill">ENGLISH</span><span class="pill">3D CARTOON STYLE</span></div>
+</header>
+<main>
+  <section class="card">
+    <h2>🎬 1. Create your cartoon story</h2>
+    <p class="sub">Enter an idea and create a short scene-by-scene storyboard.</p>
+    <label for="story">Story idea / prompt</label>
+    <textarea id="story" placeholder="Example: A brave little boy finds a magical flying bicycle and helps his village."></textarea>
+    <div class="row">
+      <div><label for="language">Story language</label><select id="language"><option value="ta">Tamil</option><option value="en">English</option></select></div>
+      <div><label for="style">Cartoon style</label><select id="style"><option>3D Cartoon</option><option>2D Cartoon</option><option>Anime-inspired</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="duration">Video length</label><select id="duration"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option></select></div>
+      <div><label for="name">Main character name</label><input id="name" placeholder="e.g. Karthikeyan"></div>
+    </div>
+    <div class="btns"><button id="makeStory">✨ Create storyboard</button><button class="secondary" id="sample">Use sample story</button></div>
+    <div class="status" id="storyStatus" aria-live="polite">Your story stays in this browser unless you choose to export it.</div>
+  </section>
+
+  <section class="card">
+    <h2>🧑 2. Add a character photo</h2>
+    <p class="sub">Choose a photo from your device to use as a visual reference in this browser preview.</p>
+    <label for="photo">Upload character photo</label><input id="photo" type="file" accept="image/*">
+    <img id="photoPreview" alt="Your selected character photo preview">
+    <div class="status">Photo preview is local to this page. It is not uploaded to an AI service.</div>
+  </section>
+
+  <section class="card">
+    <h2>🌈 3. Cartoon scene preview</h2>
+    <div class="stage" id="stage"><div class="stageContent"><div class="emoji">🎥</div><h3>Your cartoon starts here</h3><p>Create a storyboard to preview your scenes.</p></div></div>
+    <div class="btns">
+      <button class="secondary" id="prev" disabled>◀ Previous</button><button class="cyan" id="play">▶ Play scenes</button><button class="secondary" id="next" disabled>Next ▶</button>
+    </div>
+    <div class="status" id="sceneCount">No scenes created yet.</div>
+  </section>
+
+  <section class="card">
+    <h2>🗣️ 4. Voice narration</h2>
+    <p class="sub">Use your browser's built-in speech voice to read the story aloud.</p>
+    <div class="row">
+      <div><label for="voiceLanguage">Voice language</label><select id="voiceLanguage"><option value="ta-IN">Tamil (if available)</option><option value="en-IN">English (India)</option><option value="en-US">English (US)</option></select></div>
+      <div><label for="rate">Speaking speed</label><select id="rate"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.15">Fast</option></select></div>
+    </div>
+    <div class="btns"><button id="speak">🔊 Speak current scene</button><button class="secondary" id="stopSpeak">Stop voice</button></div>
+    <div class="status" id="voiceStatus">Voice availability depends on your phone and browser.</div>
+  </section>
+
+  <section class="card">
+    <h2>📦 5. Export your project</h2>
+    <p class="sub">Download the storyboard text or record a simple animated scene-preview video (WebM, if supported by your browser).</p>
+    <div class="btns"><button class="secondary" id="downloadText">⬇ Download story (TXT)</button><button id="recordVideo">● Record preview video</button></div>
+    <div class="status" id="exportStatus">The preview video is an animated storyboard, not a fully AI-rendered 3D cartoon movie.</div>
+  </section>
+
+  <section class="card">
+    <h2>🚀 About AI video generation</h2>
+    <p class="sub">This browser prototype can create storyboards, preview scenes, use local photo references, speak narration and record a simple preview. Real AI-generated 3D character animation, image generation and photo-to-cartoon conversion require a connected AI media service and its API key. No paid service or API key is connected in this demo.</p>
+  </section>
+</main>
+<footer>© 2027 SIVA CREATION • SIVA AI CARTOON STUDIO</footer>
+<script>
+const $=id=>document.getElementById(id);
+let scenes=[], current=0, timer=null, photoURL=null;
+const samples=[
+ ["The morning sun rises over a colourful village.","A curious young hero discovers a mysterious glowing map.","The hero follows the map through a beautiful forest.","A friendly little dragon appears and asks for help.","Together they bring a lost star back to the night sky."]
+];
+function splitStory(text){
+ let clean=text.trim().replace(/\s+/g,' ');
+ if(!clean)return [];
+ let parts=clean.split(/(?<=[.!?。！？])\s+/).filter(Boolean);
+ if(parts.length<2){
+   const words=clean.split(' '), n=Math.max(1,Math.ceil(words.length/5)), out=[];
+   for(let i=0;i<words.length;i+=n)out.push(words.slice(i,i+n).join(' '));
+   parts=out;
+ }
+ return parts.slice(0,8);
+}
+function createScenes(){
+ const prompt=$('story').value.trim();
+ if(!prompt){$('storyStatus').textContent='Please type a story idea first.';return;}
+ const parts=splitStory(prompt);
+ const who=$('name').value.trim();
+ scenes=parts.map((p,i)=>({title:($('language').value==='ta'?'காட்சி ':'Scene ')+(i+1),text:(who?(who+' — '):'')+p,emoji:['🌅','✨','🌳','🐉','⭐','🏡','🎉','🌈'][i%8]}));
+ current=0; render();
+ $('storyStatus').textContent='Storyboard created: '+scenes.length+' scenes. Use Play scenes to preview.';
+ $('sceneCount').textContent=scenes.length+' scenes ready.';
+ $('prev').disabled=scenes.length<2;$('next').disabled=scenes.length<2;
+}
+function render(){
+ if(!scenes.length)return;
+ const s=scenes[current];
+ $('stage').innerHTML='<div class="stageContent"><div class="emoji">'+s.emoji+'</div><h3>'+escapeHTML(s.title)+'</h3><p>'+escapeHTML(s.text)+'</p><div class="pill">'+escapeHTML($('style').value)+'</div></div>';
+ $('sceneCount').textContent='Scene '+(current+1)+' of '+scenes.length;
+ $('prev').disabled=current===0;$('next').disabled=current===scenes.length-1;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('makeStory').onclick=createScenes;
+$('sample').onclick=()=>{$('story').value='A brave little boy finds a magical flying bicycle. He travels above the clouds and discovers a village that needs help. With kindness and courage, he helps everyone and returns home as the village hero.';$('name').value='Karthikeyan';$('language').value='en';createScenes();};
+$('prev').onclick=()=>{if(current>0){current--;render();}};
+$('next').onclick=()=>{if(current<scenes.length-1){current++;render();}};
+$('play').onclick=()=>{
+ if(!scenes.length){$('storyStatus').textContent='Create a storyboard first.';return;}
+ if(timer){clearInterval(timer);timer=null;$('play').textContent='▶ Play scenes';return;}
+ $('play').textContent='⏸ Pause scenes';render();
+ timer=setInterval(()=>{if(current<scenes.length-1){current++;render();}else{clearInterval(timer);timer=null;$('play').textContent='▶ Play scenes';}},2500);
+};
+$('photo').onchange=e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ if(photoURL)URL.revokeObjectURL(photoURL);photoURL=URL.createObjectURL(f);
+ $('photoPreview').src=photoURL;$('photoPreview').style.display='block';
+};
+$('speak').onclick=()=>{
+ if(!scenes.length){$('voiceStatus').textContent='Create a storyboard first.';return;}
+ if(!('speechSynthesis'in window)){ $('voiceStatus').textContent='Speech is not supported in this browser.';return;}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(scenes[current].text);
+ u.lang=$('voiceLanguage').value;u.rate=Number($('rate').value);
+ u.onstart=()=>$('voiceStatus').textContent='Speaking scene '+(current+1)+'…';
+ u.onend=()=>$('voiceStatus').textContent='Narration finished.';
+ u.onerror=()=>$('voiceStatus').textContent='Could not play this voice. Try another voice language.';
+ speechSynthesis.speak(u);
+};
+$('stopSpeak').onclick=()=>{if('speechSynthesis'in window)speechSynthesis.cancel();$('voiceStatus').textContent='Voice stopped.';};
+function projectText(){return 'SIVA AI CARTOON STUDIO 2027\n\nStory idea:\n'+$('story').value+'\n\nLanguage: '+$('language').value+'\nStyle: '+$('style').value+'\nCharacter: '+$('name').value+'\n\n'+scenes.map(s=>s.title+'\n'+s.text).join('\n\n');}
+$('downloadText').onclick=()=>{
+ if(!scenes.length){$('exportStatus').textContent='Create a storyboard first.';return;}
+ const a=document.createElement('a'),blob=new Blob([projectText()],{type:'text/plain;charset=utf-8'});
+ a.href=URL.createObjectURL(blob);a.download='SIVA-Cartoon-Storyboard.txt';a.click();URL.revokeObjectURL(a.href);
+};
+$('recordVideo').onclick=async()=>{
+ if(!scenes.length){$('exportStatus').textContent='Create a storyboard first.';return;}
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){$('exportStatus').textContent='Video recording is not supported by this browser. You can download the storyboard text.';return;}
+ const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;
+ const ctx=canvas.getContext('2d');const stream=canvas.captureStream(24);
+ let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
+ let recorder;try{recorder=new MediaRecorder(stream,{mimeType:mime});}catch(e){$('exportStatus').textContent='Could not start video recording on this browser.';return;}
+ const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+ recorder.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SIVA-Cartoon-Preview.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);$('exportStatus').textContent='Preview video created. It is a simple animated storyboard, not full AI 3D animation.';stream.getTracks().forEach(t=>t.stop());};
+ const list=[...scenes];let i=0;recorder.start();$('recordVideo').disabled=true;$('exportStatus').textContent='Recording preview… please keep this page open.';
+ function draw(){
+  const s=list[i];const grad=ctx.createLinearGradient(0,0,1280,720);grad.addColorStop(0,['#432b65','#164c61','#693c60','#28533f'][i%4]);grad.addColorStop(1,'#10101d');ctx.fillStyle=grad;ctx.fillRect(0,0,1280,720);
+  ctx.fillStyle='rgba(255,255,255,.10)';ctx.beginPath();ctx.arc(1100,120,170,0,Math.PI*2);ctx.fill();
+  ctx.textAlign='center';ctx.fillStyle='#62e5e2';ctx.font='bold 28px Arial';ctx.fillText('SIVA AI CARTOON STUDIO 2027',640,100);
+  ctx.font='100px Arial';ctx.fillStyle='#fff';ctx.fillText(s.emoji,640,300);
+  ctx.fillStyle='#ffd36b';ctx.font='bold 48px Arial';ctx.fillText(s.title,640,405);
+  ctx.fillStyle='#fff';ctx.font='32px Arial';
+  const words=s.text.split(' ');let lines=[],line='';for(const w of words){if((line+' '+w).trim().length>42){lines.push(line);line=w;}else line=(line+' '+w).trim();}if(line)lines.push(line);
+  lines.slice(0,3).forEach((l,j)=>ctx.fillText(l,640,490+j*48));
+  ctx.fillStyle='rgba(255,255,255,.7)';ctx.font='20px Arial';ctx.fillText('Scene '+(i+1)+' / '+list.length,640,660);
+ }
+ draw();const interval=setInterval(()=>{i++;if(i>=list.length){clearInterval(interval);setTimeout(()=>recorder.stop(),700);}else draw();},2600);
+ recorder.onerror=()=>{$('exportStatus').textContent='Video recording failed.';$('recordVideo').disabled=false;};
+ recorder.onstop=()=>{$('recordVideo').disabled=false;};
+};
+</script>
+</body>
+</html>
